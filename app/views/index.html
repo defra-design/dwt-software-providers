@@ -32,9 +32,33 @@
 
     <div class="govuk-summary-card">
       <div class="govuk-summary-card__title-wrapper">
-        <h3 class="govuk-summary-card__title govuk-!-font-size-24">v2: Cookies for Google Analytics
+        <h3 class="govuk-summary-card__title govuk-!-font-size-24">v3: GOV.UK cookie banner and cookies page
           {{ govukTag({ text: "Latest version", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
         </h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        {{ govukButton({
+          html: 'View prototype<span class="govuk-visually-hidden"> for v3: GOV.UK cookie banner and cookies page</span>',
+          href: "/existing-docs-v3/api-specification?reset-cookies",
+          classes: "govuk-button--secondary"
+        }) }}
+
+        <p class="govuk-body-s">Builds on option B from v2, with the “Cookies” link in the footer. The cookie banner and cookies page now match the GOV.UK Design System text sizes, spacing and cookies page pattern, using Arial instead of GDS Transport.</p>
+
+        <p class="govuk-body-s">
+          <span class="govuk-!-font-weight-bold">Date of last change:</span> 11 December 2026<br>
+          <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet govuk-body-s">
+          <li><a class="govuk-link" href="/versions/existing-docs-v3">Changes and design rationale for v3: GOV.UK cookie banner and cookies page</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title govuk-!-font-size-24">v2: Cookies for Google Analytics</h3>
       </div>
       <div class="govuk-summary-card__content">
         <ul class="govuk-list govuk-body-s">

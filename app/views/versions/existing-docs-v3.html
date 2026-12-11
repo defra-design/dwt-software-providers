@@ -1,0 +1,94 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "v3: GOV.UK cookie banner and cookies page" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to prototype versions", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">API documentation prototype</span>
+    <h1 class="govuk-heading-l">v3: GOV.UK cookie banner and cookies page</h1>
+
+    <p class="govuk-body">Mock-up of the cookie banner and cookies page on the existing GitHub Pages site (Material for MkDocs), built on option B from v2: Cookies for Google Analytics.</p>
+
+    <p class="govuk-body">
+      <span class="govuk-!-font-weight-bold">Date of last change:</span> 11 December 2026<br>
+      <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
+    </p>
+
+    {{ govukButton({
+      html: 'View prototype<span class="govuk-visually-hidden"> for v3: GOV.UK cookie banner and cookies page</span>',
+      href: "/existing-docs-v3/api-specification?reset-cookies",
+      classes: "govuk-button--secondary"
+    }) }}
+
+    {{ govukInsetText({
+      html: "The choice is stored in your browser, as on the live site, so the banner will not reappear. To see it again, use the button above, or add ?reset-cookies to the address of any page. The “Cookies” link in the footer goes to the cookies page."
+    }) }}
+
+    <h2 class="govuk-heading-m">Changes and design rationale</h2>
+
+    <h3 class="govuk-heading-s">Decision</h3>
+    <p class="govuk-body">The team chose to build on option B (the GOV.UK cookie banner pattern), keep the “Cookies” link in the footer, and match the GOV.UK Design System exactly, including fonts and spacing.</p>
+
+    <h3 class="govuk-heading-s">Text sizes</h3>
+    <p class="govuk-body">In option B, GOV.UK text showed 25% to 50% larger than on GOV.UK services, for example 26px body text instead of 19px. GOV.UK Frontend sizes text relative to the page’s root font size and expects 16px. Material for MkDocs sets the root to 20px.</p>
+    <p class="govuk-body">v3 tells GOV.UK Frontend the root is 20px, as its documentation says to. Text is now the GOV.UK size: 19px body text, 24px medium headings and 36px large headings on desktop, with the smaller GOV.UK sizes on mobile. The 641px and 769px breakpoints are unchanged.</p>
+    <p class="govuk-body">On screens 1,600px wide or more, Material raises the root to 22px, and 24px from 2,000px. GOV.UK text then scales up with the rest of the site, by 10% or 20%. Spacing stays at GOV.UK values.</p>
+
+    <h3 class="govuk-heading-s">Typeface</h3>
+    <p class="govuk-body">The guide is on defra.github.io, not service.gov.uk, so it <a class="govuk-link" href="https://design-system.service.gov.uk/styles/typeface/">must not use the GDS Transport font</a>. v3 uses Arial, as GOV.UK Frontend recommends for services outside GOV.UK. In option B, GDS Transport was requested but did not load, so Arial showed by accident.</p>
+
+    <h3 class="govuk-heading-s">Spacing and styles on the cookies page</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Material’s article text styles are switched off on the cookies page. In option B they overrode the GOV.UK heading sizes and margins, for example a 45px main heading instead of 36px.</li>
+      <li>GOV.UK list styles are now included. In option B the bullet list used Material’s font and spacing.</li>
+      <li>GOV.UK form group spacing is now included, so the gap between the radios and the button matches GOV.UK.</li>
+      <li>Content sits in a two-thirds column, as in the cookies page pattern and the Design System’s own cookies page. The column is the same width as on GOV.UK (630px of text on desktop), because the page is limited to GOV.UK’s 960px page width.</li>
+      <li>The side navigation is hidden on desktop, so the page lines up with the header logo instead of leaving a blank column. This is how MkDocs’ “hide: navigation” setting works, so the live site can do the same. On mobile, the navigation stays in the menu.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Cookies page content, following the GOV.UK pattern</h3>
+    <p class="govuk-body">Changed to match the <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/cookies-page/">cookies page pattern</a>:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>A “Change your cookie settings” heading before the radios.</li>
+      <li>Heading sizes: the main heading “Cookies” is extra large, and “Cookies that measure website use” and “Change your cookie settings” are large. The pattern example uses large for both levels, which made the main heading look smaller than the longer heading below it.</li>
+      <li>Without JavaScript, the pattern’s wording: “We cannot change your cookie settings at the moment because JavaScript is not running in your browser”, with what to try.</li>
+      <li>The success message adds “Go back to the page you were looking at”, linking to the previous page in the guide.</li>
+      <li>The table no longer uses the first column as row headers, as in the pattern example.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Content from the content designer</h3>
+    <p class="govuk-body">The banner and cookies page now use wording supplied by the content designer, replacing the draft copy from option B.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The banner and cookies page mention analytics cookies only. The content designer understands the guide sets no essential cookies, so the essential cookies sentence and section are removed.</li>
+      <li>The cookies page section is “Cookies that measure website use”, and the table lists <code>_ga</code> (2 years) and <code>_gid</code> (24 hours).</li>
+      <li>The confirmation button says “Hide cookie message”, as in the GOV.UK cookie banner component.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Banner alignment</h3>
+    <p class="govuk-body">The banner text now lines up with the header logo and page content, as on GOV.UK. It uses the same page width and margins as Material’s header, instead of GOV.UK’s centred 960px container, which started the text further in than the logo.</p>
+
+    <h3 class="govuk-heading-s">Footer links</h3>
+    <p class="govuk-body">“Accessibility Statement” and “Cookies” now sit in a row at the top of the footer, above the licence line, as in the <a class="govuk-link" href="https://design-system.service.gov.uk/components/footer/">GOV.UK footer component</a>. They use the GOV.UK footer’s spacing and a visually hidden “Support links” heading. The link styles stay Material’s.</p>
+
+    <h3 class="govuk-heading-s">Unchanged from option B</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>“Cookies” link in the footer goes to the cookies page. The banner is not shown on that page.</li>
+      <li>Radios default to No. The banner does not show without JavaScript.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Questions</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Google Analytics 4 sets <code>_ga</code> and <code>_ga_&lt;container-id&gt;</code>. <code>_gid</code> was set by the older Universal Analytics. Which cookies does the guide’s analytics set?</li>
+      <li>The guide saves the cookie choice and light or dark mode in the browser’s local storage. The GOV.UK cookies page pattern says to list technologies like this too. Should the page mention it?</li>
+      <li>Can the MkDocs project take a template override, extra CSS and JavaScript?</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

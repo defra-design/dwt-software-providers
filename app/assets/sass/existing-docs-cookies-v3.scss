@@ -1,0 +1,77 @@
+// Cookie banner and cookies page for the existing docs prototype, v3.
+// The existing docs pages use Material for MkDocs styles, not application.css, so this
+// file compiles only the GOV.UK Frontend pieces the pattern needs.
+// Why: the GOV.UK cookie banner and cookies page are not part of Material for MkDocs.
+
+// Material sets the root font size to 125% (20px at the browser default). GOV.UK Frontend
+// sizes text in rem, so it needs the real root size to render 19px text as 19px.
+// Material raises the root to 137.5% from 100em and 150% from 125em, so on very wide
+// screens GOV.UK text scales up with the rest of the site.
+$govuk-root-font-size: 20px;
+
+// Media queries in em are relative to the browser default (16px), not the root, so give
+// the default breakpoints (320px, 641px, 769px) in em to stop them being converted at 20px.
+$govuk-breakpoints: (
+  mobile: 20em,
+  tablet: 40.0625em,
+  desktop: 48.0625em
+);
+
+// The breakpoint custom properties expect px values. They are only used by GOV.UK
+// JavaScript, which these pages do not load. Colours keep their fallback values.
+$govuk-output-custom-properties: false;
+
+// The guide is on defra.github.io, not service.gov.uk, so it must not use GDS Transport.
+// https://design-system.service.gov.uk/styles/typeface/
+$govuk-font-family: arial, sans-serif;
+
+@import "../../../node_modules/govuk-frontend/dist/govuk/base";
+@import "../../../node_modules/govuk-frontend/dist/govuk/core/index";
+@import "../../../node_modules/govuk-frontend/dist/govuk/objects/form-group";
+@import "../../../node_modules/govuk-frontend/dist/govuk/objects/width-container";
+@import "../../../node_modules/govuk-frontend/dist/govuk/objects/grid";
+@import "../../../node_modules/govuk-frontend/dist/govuk/objects/button-group";
+@import "../../../node_modules/govuk-frontend/dist/govuk/components/button/index";
+@import "../../../node_modules/govuk-frontend/dist/govuk/components/cookie-banner/index";
+@import "../../../node_modules/govuk-frontend/dist/govuk/components/radios/index";
+@import "../../../node_modules/govuk-frontend/dist/govuk/components/notification-banner/index";
+@import "../../../node_modules/govuk-frontend/dist/govuk/components/table/index";
+
+// Line the banner text up with the header logo and page content, as on GOV.UK.
+// Material's .md-grid is 61rem wide and centred, with its content inset 0.8rem.
+.govuk-cookie-banner .govuk-width-container {
+  box-sizing: border-box;
+  max-width: 61rem;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 0.8rem;
+  padding-left: 0.8rem;
+}
+
+// Footer support links in a row above the licence line, spaced like the GOV.UK footer's
+// inline list. Material's footer has no equivalent; link styles stay Material's.
+.app-footer-inline-list {
+  margin-top: 0;
+  margin-bottom: govuk-spacing(3);
+  padding: 0;
+  list-style: none;
+}
+
+.app-footer-inline-list__item {
+  display: inline-block;
+  margin-right: govuk-spacing(3);
+  margin-bottom: govuk-spacing(1);
+}
+
+// Material sets border-box on everything. GOV.UK Frontend is built for the browser
+// default, so restore it here; children inherit it through Material's own rule.
+.govuk-cookie-banner,
+.app-cookies-page {
+  box-sizing: content-box;
+}
+
+// Same width as GOV.UK's page container, so the two-thirds column matches the
+// Design System's own cookies page.
+.app-cookies-page {
+  max-width: $govuk-page-width;
+}
