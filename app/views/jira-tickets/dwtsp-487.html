@@ -1,0 +1,136 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "DWTSP-487: Add GOV.UK cookie banner and cookies page" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to Jira tickets", href: "/jira-tickets" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Jira ticket DWTSP-487</span>
+    <h1 class="govuk-heading-l">Add GOV.UK cookie banner and cookies page</h1>
+
+    <h2 class="govuk-heading-m">Clickable prototype and design references</h2>
+    <p class="govuk-body">The v3 prototype is the design reference. Each part of the work has its own page:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Cookie banner: <a class="govuk-link" href="/existing-docs-v3/api-specification?reset-cookies">v3: Receipt API Specification, with the banner shown</a>. The banner is on every page except the cookies page.</li>
+      <li>Cookies page and success notification: <a class="govuk-link" href="/existing-docs-v3/cookies?reset-cookies">v3: Cookies</a>. Save your settings to see the success notification.</li>
+      <li>Footer links: at the bottom of every page, including “Cookies”.</li>
+      <li>Rationale: <a class="govuk-link" href="/versions/existing-docs-v3">Changes and design rationale for v3</a>.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Context</h2>
+    <p class="govuk-body">The guide needs to ask for consent before using Google Analytics. v3 builds on option B from v2 (the GOV.UK cookie banner pattern). It adds the banner, a cookies page, a success notification on that page, and a “Cookies” link in the footer. The banner and cookies page use wording from the content designer, who understands the guide sets no essential cookies.</p>
+    <p class="govuk-body">Material for MkDocs sets a different root font size from GOV.UK Frontend, so the prototype adjusts it to show GOV.UK text sizes. The guide is not on service.gov.uk, so it uses Arial, not GDS Transport.</p>
+
+    <h2 class="govuk-heading-m">User story</h2>
+    <p class="govuk-body"><strong>As a</strong> software provider reading the developer guide,<br><strong>I want</strong> to choose whether analytics cookies are used, and change my choice later,<br><strong>so that</strong> the guide only measures my use of it if I agree.</p>
+
+    <h2 class="govuk-heading-m">Acceptance criteria</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Given a user has not made a choice, when they open any page except the cookies page, then the banner is shown.</li>
+      <li>Given the banner is shown, when the user selects “Accept analytics cookies”, then they see the accepted message and analytics cookies are allowed.</li>
+      <li>Given the banner is shown, when the user selects “Reject analytics cookies”, then they see the rejected message and no analytics cookies are set.</li>
+      <li>Given a user has not accepted, then no Google Analytics cookies are set.</li>
+      <li>Given the accepted or rejected message is shown, when the user selects “Hide cookie message”, then the banner is hidden.</li>
+      <li>Given a user has made a choice, when they open another page, then the banner is not shown.</li>
+      <li>Given the banner is shown, when the user selects “View cookies”, then they go to the cookies page.</li>
+      <li>Given a user is on the cookies page, when they select Yes or No and “Save cookie settings”, then their choice is saved and the success notification is shown.</li>
+      <li>Given the success notification is shown, when the user selects “Go back to the page you were looking at”, then they go to the page they came from.</li>
+      <li>Given a user selects “Cookies” in the footer, then they go to the cookies page, and the banner is not shown on it.</li>
+      <li>Given a user opens the cookies page after making a choice, then that choice is selected.</li>
+      <li>Given a user opens the cookies page and has not made a choice, then “No” is selected in the radios. It stays selected until the user selects “Yes” and saves their settings.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Components and patterns</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Cookie banner</strong>: GOV.UK Design System. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/cookie-banner/">Cookie banner</a>.</li>
+      <li><strong>Cookies page</strong>: GOV.UK Design System pattern. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/cookies-page/">Cookies page</a>.</li>
+      <li><strong>Notification banner</strong> (success): GOV.UK Design System. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/notification-banner/">Notification banner</a>.</li>
+      <li><strong>Radios, button and table</strong>: GOV.UK Design System, on the cookies page.</li>
+      <li><strong>Footer links</strong>: laid out like the <a class="govuk-link" href="https://design-system.service.gov.uk/components/footer/">GOV.UK footer</a> support links. Link styles stay as Material for MkDocs.</li>
+      <li>These need extra CSS and JavaScript in the MkDocs project (see out of scope).</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Design specification</h2>
+    <h3 class="govuk-heading-s">Cookie banner</h3>
+    <ol class="govuk-list">
+      <li>D1. On a user’s first visit, the banner is shown above the header, after the skip link, on every page except the cookies page. It does not block the page.</li>
+      <li>D2. The heading is “Cookies on the Digital waste tracking developer guide”.</li>
+      <li>D3. The text is “We’d like to use analytics cookies so we can understand how you use the service and make improvements.”</li>
+      <li>D4. The actions are the buttons “Accept analytics cookies” and “Reject analytics cookies”, and a link “View cookies” to the cookies page.</li>
+      <li>D5. After the user accepts, the banner shows “You’ve accepted analytics cookies. You can change your cookie settings at any time.” After they reject, it shows “You’ve rejected analytics cookies. You can change your cookie settings at any time.” In both, “change your cookie settings” links to the cookies page.</li>
+      <li>D6. The confirmation has a “Hide cookie message” button, which hides the banner.</li>
+      <li>D7. Once the user has chosen, the banner does not show on later pages.</li>
+      <li>D8. The banner text lines up with the header logo and the page content.</li>
+    </ol>
+    <h3 class="govuk-heading-s">Cookies page</h3>
+    <ol class="govuk-list">
+      <li>D9. The H1 is “Cookies” (extra large). It is followed by “Cookies are small files saved on your phone, tablet or computer when you visit a website.” and “We use cookies to collect information about how you use our service.”</li>
+      <li>D10. The H2 “Cookies that measure website use” (large) is followed by: “We use Google Analytics cookies to measure how you use the Digital waste tracking developer guide.” and “These cookies collect information about:” with a list:
+        <ul class="govuk-list govuk-list--bullet">
+          <li>how you got to this service</li>
+          <li>the pages you visit and how long you spend on each page</li>
+          <li>what you click on while you’re visiting this service</li>
+        </ul>
+      </li>
+      <li>D11. A table with the caption “Google Analytics cookies we use” and the columns Name, Purpose and Expires. It lists <code>_ga</code> (“These help us count how many people visit the Digital waste tracking developer guide”, 2 years) and <code>_ga_SKK1DY4NVV</code> (“Used by Google Analytics to find and track an individual session with your device”, 2 years).</li>
+      <li>D12. The H2 “Change your cookie settings” (large) is followed by radios with the legend “Do you want to accept analytics cookies?”, the options Yes and No, and the button “Save cookie settings”.</li>
+      <li>D13. No is selected by default. If the user has already chosen, their choice is selected.</li>
+      <li>D14. Without JavaScript, the form is replaced by: “We cannot change your cookie settings at the moment because JavaScript is not running in your browser. To fix this, try:” with the list “turning on JavaScript in your browser settings” and “reloading this page”.</li>
+      <li>D15. The content is in a two-thirds column, on a page no wider than GOV.UK’s 960px. The side navigation is hidden on desktop and stays in the menu on mobile.</li>
+    </ol>
+    <h3 class="govuk-heading-s">Success notification</h3>
+    <ol class="govuk-list">
+      <li>D16. After the user selects “Save cookie settings”, a success notification banner is shown at the top of the page, above the H1: “You’ve set your cookie preferences. Go back to the page you were looking at.”</li>
+      <li>D17. “Go back to the page you were looking at” links to the page the user came from on this site. If there is no such page, it links to the API specification page.</li>
+      <li>D18. Focus moves to the notification and the page scrolls to the top.</li>
+    </ol>
+    <h3 class="govuk-heading-s">Footer</h3>
+    <ol class="govuk-list">
+      <li>D19. “Accessibility Statement” and “Cookies” sit in a row at the top of the footer, above the licence line, with a visually hidden heading “Support links”.</li>
+      <li>D20. “Cookies” goes to the cookies page.</li>
+    </ol>
+    <h3 class="govuk-heading-s">Text</h3>
+    <ol class="govuk-list">
+      <li>D21. The banner and cookies page use GOV.UK text sizes, in Arial: 19px body text, 24px for medium headings and 36px for large headings on desktop, with the smaller GOV.UK sizes on mobile.</li>
+      <li>D22. The pages match the design references.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Accessibility acceptance criteria</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>The cookies page has one H1, with H2s below it, and no skipped levels (1.3.1, 2.4.6).</li>
+      <li>The radios are in a fieldset with a legend, and the button and links have clear names (1.3.1, 2.4.4, 4.1.2).</li>
+      <li>The success notification and the accepted and rejected messages are announced to screen reader users when they appear (4.1.3).</li>
+      <li>Moving focus to the success notification does not lose the user’s place (2.4.3).</li>
+      <li>Text and buttons meet the minimum colour contrast (1.4.3, 1.4.11).</li>
+      <li>The banner does not cover the focused element, including the footer links (2.4.11).</li>
+      <li>The footer links are in a list with a hidden heading, and keep a visible focus state (2.4.7).</li>
+      <li>There is no horizontal scrolling at 320px wide or at 200% zoom (1.4.4, 1.4.10).</li>
+      <li>Every function works with a keyboard, in a logical order (2.1.1, 2.4.3).</li>
+    </ol>
+    <h3 class="govuk-heading-s">How to test</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Run an automated check (axe or WAVE).</li>
+      <li>Use the banner, cookies page and footer link with a keyboard only.</li>
+      <li>Use a screen reader (NVDA or VoiceOver) to check the banner messages and the success notification.</li>
+      <li>Check at 320px wide and at 200% zoom.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Accessibility statement</h2>
+    <p class="govuk-body">Not yet tested. v3 has not had an accessibility check. Record the results here when it has.</p>
+
+    <h2 class="govuk-heading-m">Out of scope</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The banner does not show without JavaScript, so those users never see it and analytics stays off. The cookies page tells them how to turn on JavaScript.</li>
+      <li>The prototype saves the choice in the browser only. It does not switch real analytics on or off.</li>
+      <li>Whether the cookies page should mention that the guide saves the cookie choice and light or dark mode in local storage. The cookies page pattern says to list technologies like this.</li>
+      <li>Whether the MkDocs project can take a template override and extra CSS and JavaScript. This needs checking with the developers.</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}
